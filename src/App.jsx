@@ -18,6 +18,7 @@ export default function App() {
   const [isShuffle, setIsShuffle] = useState(false);
   const [isRepeat, setIsRepeat] = useState(false);
   const [toastMessage, setToastMessage] = useState('');
+  const [mobileTab, setMobileTab] = useState('lyrics'); // 'lyrics' | 'playlist' | 'all'
 
   const audioRef = useRef(null);
   const toastTimeoutRef = useRef(null);
@@ -99,12 +100,15 @@ export default function App() {
   const handleSelectSong = (index) => {
     setCurrentIndex(index);
     setIsPlaying(true);
-    // En móviles, hacer scroll suave hacia las letras
-    if (window.innerWidth < 900) {
-      const lyricsEl = document.getElementById('lyrics-section');
-      if (lyricsEl) {
-        lyricsEl.scrollIntoView({ behavior: 'smooth' });
-      }
+    // En celulares, mostrar la letra de la canción elegida
+    if (window.innerWidth <= 900) {
+      setMobileTab('lyrics');
+      setTimeout(() => {
+        const lyricsEl = document.getElementById('lyrics-section');
+        if (lyricsEl) {
+          lyricsEl.scrollIntoView({ behavior: 'smooth' });
+        }
+      }, 50);
     }
   };
 
@@ -160,6 +164,44 @@ export default function App() {
         <Poem />
 
         {/* ========================================================
+            SELECTOR DE PESTAÑAS PARA CELULARES
+            En pantallas pequeñas permite alternar entre:
+            [ 📜 Ver Letra ]  [ 🎵 Canciones ]  [ ✨ Ver Todo ]
+            ======================================================== */}
+        <div className="mobile-view-tabs" role="tablist" aria-label="Modo de visualización móvil">
+          <button
+            type="button"
+            role="tab"
+            aria-selected={mobileTab === 'lyrics'}
+            className={`mobile-tab-btn ${mobileTab === 'lyrics' ? 'active' : ''}`}
+            onClick={() => setMobileTab('lyrics')}
+          >
+            <span className="tab-icon">📜</span>
+            <span>Ver Letra</span>
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={mobileTab === 'playlist'}
+            className={`mobile-tab-btn ${mobileTab === 'playlist' ? 'active' : ''}`}
+            onClick={() => setMobileTab('playlist')}
+          >
+            <span className="tab-icon">🎵</span>
+            <span>Canciones ({songs.length})</span>
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={mobileTab === 'all'}
+            className={`mobile-tab-btn ${mobileTab === 'all' ? 'active' : ''}`}
+            onClick={() => setMobileTab('all')}
+          >
+            <span className="tab-icon">✨</span>
+            <span>Ver Todo</span>
+          </button>
+        </div>
+
+        {/* ========================================================
             LAYOUT LADO A LADO (SPLIT-SCREEN)
             Izquierda: Reproductor y Lista de Canciones
             Derecha: Letra en vivo de la canción seleccionada
@@ -192,16 +234,21 @@ export default function App() {
               }}
             />
 
-            <Playlist
-              songs={songs}
-              currentIndex={currentIndex}
-              isPlaying={isPlaying}
-              onSelectSong={handleSelectSong}
-            />
+            <div className={`playlist-tab-wrapper ${mobileTab === 'playlist' || mobileTab === 'all' ? 'show-tab' : 'hide-tab'}`}>
+              <Playlist
+                songs={songs}
+                currentIndex={currentIndex}
+                isPlaying={isPlaying}
+                onSelectSong={handleSelectSong}
+              />
+            </div>
           </div>
 
           {/* Columna Derecha: Letra al lado cuando le pinche */}
-          <div className="lyrics-column" id="lyrics-section">
+          <div
+            className={`lyrics-column ${mobileTab === 'lyrics' || mobileTab === 'all' ? 'show-tab' : 'hide-tab'}`}
+            id="lyrics-section"
+          >
             <LyricsViewer song={currentSong} onShowToast={showToast} />
           </div>
         </div>

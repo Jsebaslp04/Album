@@ -1036,53 +1036,468 @@ h2 {
 }
 
 /* ========================================================
-   RESPONSIVIDAD MÓVIL Y TABLET
+   SELECTOR DE PESTAÑAS MÓVIL
    ======================================================== */
-@media (max-width: 950px) {
+.mobile-view-tabs {
+  display: none;
+}
+
+@keyframes fadeInTab {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ========================================================
+   RESPONSIVIDAD MÓVIL Y TABLET (MOBILE FIRST FRIENDLY)
+   ======================================================== */
+@media (min-width: 901px) {
+  .mobile-view-tabs {
+    display: none !important;
+  }
+  .playlist-tab-wrapper.hide-tab,
+  .lyrics-column.hide-tab {
+    display: block !important;
+  }
+}
+
+@media (max-width: 900px) {
+  .app-container {
+    padding: 16px 12px 40px;
+    padding-bottom: calc(40px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .main-content-wrapper {
+    max-width: 100%;
+  }
+
+  /* Selector de pestañas para alternar entre Letra y Canciones */
+  .mobile-view-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(8px);
+    padding: 6px;
+    border-radius: 50px;
+    margin: 0 auto 18px auto;
+    max-width: 440px;
+    border: 1px solid rgba(255, 117, 143, 0.3);
+    box-shadow: 0 4px 15px rgba(255, 77, 109, 0.12);
+    position: sticky;
+    top: 10px;
+    z-index: 100;
+  }
+
+  .mobile-tab-btn {
+    flex: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 9px 12px;
+    border: none;
+    background: transparent;
+    border-radius: 40px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .mobile-tab-btn .tab-icon {
+    font-size: 15px;
+  }
+
+  .mobile-tab-btn.active {
+    background: linear-gradient(135deg, #ff4d6d, #e63946);
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(230, 57, 70, 0.32);
+    transform: scale(1.02);
+  }
+
+  .mobile-tab-btn:active {
+    transform: scale(0.97);
+  }
+
   .music-experience-grid {
     grid-template-columns: 1fr;
-    gap: 20px;
+    gap: 18px;
+  }
+
+  .player-column {
+    gap: 16px;
   }
 
   .lyrics-column {
     position: static;
   }
 
+  /* Ocultar o mostrar pestañas en celular */
+  .playlist-tab-wrapper.hide-tab {
+    display: none !important;
+  }
+
+  .playlist-tab-wrapper.show-tab {
+    display: block !important;
+    animation: fadeInTab 0.25s ease-out;
+  }
+
+  .lyrics-column.hide-tab {
+    display: none !important;
+  }
+
+  .lyrics-column.show-tab {
+    display: block !important;
+    animation: fadeInTab 0.25s ease-out;
+  }
+
   .lyrics-body {
-    max-height: 520px;
+    max-height: 540px;
   }
 }
 
 @media (max-width: 600px) {
   .app-container {
-    padding: 14px 10px 30px;
+    padding: 12px 8px 36px;
+  }
+
+  /* Cabecera Hero */
+  .hero-card {
+    padding: 24px 14px 20px;
+    border-radius: 20px;
+    margin-bottom: 16px;
+  }
+
+  .photo-frame {
+    width: 136px;
+    height: 136px;
+    border-width: 4px;
+    margin-bottom: 14px;
+  }
+
+  .dino-decor {
+    font-size: 26px;
+    top: 12px;
+  }
+
+  .dino-decor.left {
+    left: 12px;
+  }
+
+  .dino-decor.right {
+    right: 12px;
   }
 
   h1 {
-    font-size: 38px;
+    font-size: 34px;
+    line-height: 1.15;
+    margin-bottom: 6px;
+  }
+
+  .subtitle {
+    font-size: 14px;
+    line-height: 1.45;
+    margin-bottom: 12px;
+    padding: 0 4px;
+  }
+
+  .love-badge {
+    font-size: 11.5px;
+    padding: 5px 14px;
+    letter-spacing: 0.2px;
+  }
+
+  /* Poema */
+  .poem-section {
+    padding: 20px 14px;
+    border-radius: 20px;
+    margin-bottom: 16px;
   }
 
   h2 {
     font-size: 30px;
+    margin-bottom: 4px;
   }
 
-  .photo-frame {
-    width: 150px;
-    height: 150px;
+  .middle-illustration-wrapper {
+    max-width: 280px;
+    border-width: 3px;
+    margin: 10px auto 14px auto;
+    border-radius: 14px;
   }
 
-  .dino-decor {
-    font-size: 30px;
+  .poem-card {
+    padding: 16px 12px;
+    font-size: 14px;
+    line-height: 1.65;
+  }
+
+  .quote-mark {
+    font-size: 36px;
+    top: 2px;
+    left: 8px;
+  }
+
+  .eternal-love {
+    font-size: 19px;
+  }
+
+  .toggle-poem-btn {
+    font-size: 13px;
+    padding: 6px 14px;
+    background: #ffe5ec;
+  }
+
+  /* Reproductor */
+  .player-card {
+    padding: 18px 14px;
+    border-radius: 20px;
+  }
+
+  .vinyl-disc {
+    width: 100px;
+    height: 100px;
+  }
+
+  .vinyl-center {
+    width: 38px;
+    height: 38px;
+  }
+
+  .vinyl-icon {
+    font-size: 18px;
+  }
+
+  .track-number {
+    font-size: 11px;
+    padding: 2px 8px;
+  }
+
+  .current-song-title {
+    font-size: 19px;
+    line-height: 1.25;
+  }
+
+  .current-artist {
+    font-size: 12px;
+  }
+
+  .progress-container {
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .time-text {
+    font-size: 11px;
+    min-width: 28px;
+  }
+
+  .player-controls {
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .main-play-btn {
+    width: 52px;
+    height: 52px;
+    font-size: 22px;
+  }
+
+  .control-btn.secondary {
+    width: 38px;
+    height: 38px;
+    font-size: 15px;
+  }
+
+  .volume-container {
+    max-width: 170px;
+  }
+
+  /* Tarjeta de Letras */
+  .lyrics-card {
+    border-radius: 20px;
   }
 
   .lyrics-header {
+    padding: 14px 12px;
     flex-direction: column;
-    align-items: flex-start;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .lyrics-title-wrapper {
+    gap: 10px;
+  }
+
+  .lyrics-dino {
+    font-size: 24px;
+  }
+
+  .lyrics-track-badge {
+    font-size: 10.5px;
+  }
+
+  .lyrics-title {
+    font-size: 18px;
+    line-height: 1.25;
   }
 
   .lyrics-controls {
     width: 100%;
+    display: flex;
     justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .lang-switcher {
+    padding: 2px;
+  }
+
+  .lang-btn {
+    padding: 5px 9px;
+    font-size: 11px;
+  }
+
+  .copy-btn {
+    padding: 5px 10px;
+    font-size: 11px;
+  }
+
+  .font-controls {
+    padding: 2px;
+  }
+
+  .mini-btn {
+    padding: 4px 8px;
+    font-size: 11px;
+  }
+
+  .lyrics-body {
+    padding: 16px 12px;
+    max-height: 480px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .lyric-stanza {
+    padding: 10px 12px;
+    margin-bottom: 14px;
+  }
+
+  .lyric-badge {
+    font-size: 10.5px;
+    padding: 2px 8px;
+    margin-bottom: 6px;
+  }
+
+  .lyric-lines {
+    font-size: 14px;
+    line-height: 1.65;
+  }
+
+  /* Tarjeta de Lista de Canciones */
+  .playlist-card {
+    padding: 16px 12px;
+    border-radius: 20px;
+  }
+
+  .playlist-header h3 {
+    font-size: 16.5px;
+  }
+
+  .playlist-subtitle {
+    font-size: 11.5px;
+    margin-bottom: 8px;
+  }
+
+  .search-box {
+    padding: 6px 10px;
+  }
+
+  .search-box input {
+    font-size: 12.5px;
+  }
+
+  .playlist-scroll-box {
+    max-height: 380px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .playlist-item {
+    padding: 10px 10px;
+    min-height: 46px;
+  }
+
+  .item-title {
+    font-size: 13.5px;
+  }
+
+  .item-preview {
+    font-size: 11px;
+  }
+
+  .item-dino {
+    font-size: 16px;
+  }
+
+  /* Footer */
+  .romantic-footer {
+    padding: 24px 10px 12px;
+  }
+
+  .romantic-footer p {
+    font-size: 14px;
+  }
+
+  .footer-sub {
+    font-size: 12px;
+  }
+}
+
+/* Pantallas súper compactas (ej. iPhone SE / < 380px) */
+@media (max-width: 380px) {
+  h1 {
+    font-size: 28px;
+  }
+
+  .photo-frame {
+    width: 115px;
+    height: 115px;
+  }
+
+  .dino-decor {
+    font-size: 20px;
+  }
+
+  .player-controls {
+    gap: 6px;
+  }
+
+  .main-play-btn {
+    width: 48px;
+    height: 48px;
+    font-size: 20px;
+  }
+
+  .control-btn.secondary {
+    width: 34px;
+    height: 34px;
+    font-size: 13px;
+  }
+
+  .mobile-tab-btn {
+    padding: 7px 8px;
+    font-size: 11.5px;
   }
 }
 
